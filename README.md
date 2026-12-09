@@ -1,5 +1,7 @@
 # dd1-advisor
 
+简体中文 | [English](README.en.md)
+
 《暗黑地牢 1》（*Darkest Dungeon 1*）本地只读出征规划与科学计算助手。
 
 采用 **Rust 主后端 + Python CPU 科学计算引擎（OR-Tools CP-SAT / NumPy）+ React/TS 本地网页看板 + 低 Token CLI** 架构，直接读取你本机游戏静态数据与存档副本，在城镇出征前给出透明、可试算、自动核销打勾的决策方案。
