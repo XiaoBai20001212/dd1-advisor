@@ -90,3 +90,7 @@ Set-Location web; npx tsc --noEmit; pnpm run test; pnpm run build
 ## 声明
 
 本项目为非官方开源本地辅助工具，与 Red Hook Studios 无关联，不包含任何《暗黑地牢 1》游戏资源文件，所有静态数据均在运行时从用户本机合法安装的游戏目录只读解析生成。
+
+## 开源协议
+
+本项目基于 [GNU Affero General Public License v3.0 (AGPL-3.0)](LICENSE) 协议开源。

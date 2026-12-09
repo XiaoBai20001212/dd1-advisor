@@ -90,3 +90,7 @@ Set-Location web; npx tsc --noEmit; pnpm run test; pnpm run build
 ## Disclaimer
 
 This is an unofficial open-source local companion tool and is not affiliated with Red Hook Studios. No *Darkest Dungeon 1* game assets are distributed in this repository; all static data is parsed locally and read-only at runtime from your own legitimate game installation.
+
+## License
+
+This project is licensed under the [GNU Affero General Public License v3.0 (AGPL-3.0)](LICENSE).
