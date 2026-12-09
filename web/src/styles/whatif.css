@@ -1,0 +1,165 @@
+/* Global 2-line brass-dashed What-if preview bar mounted above all 3 tabs */
+.whatif-wrap {
+  max-inline-size: 1560px;
+  inline-size: 100%;
+  margin-inline: auto;
+  padding: 0.55rem 1.35rem 0;
+}
+
+.whatif-bar {
+  padding: 0.6rem 0.95rem;
+  border-radius: var(--radius-md);
+  border: 1.5px dashed var(--brass);
+  background-color: var(--brass-bg);
+  color: var(--ink-primary);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.whatif-bar.is-error {
+  border-color: var(--danger);
+  background-color: var(--danger-bg);
+}
+
+.whatif-bar-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem 0.85rem;
+}
+
+.whatif-lead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.7rem;
+  min-inline-size: 0;
+  flex: 1 1 360px;
+}
+
+.whatif-tag-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.14rem 0.5rem;
+  border-radius: 4px;
+  background-color: var(--brass-fill);
+  color: var(--ink-on-brass);
+  font-size: 0.76rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.whatif-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.8rem;
+  font-size: 0.83rem;
+  color: var(--ink-primary);
+}
+
+.whatif-metric {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.25rem;
+  white-space: nowrap;
+}
+
+.whatif-metric-name {
+  color: var(--ink-secondary);
+  font-size: 0.78rem;
+}
+
+.whatif-delta {
+  font-weight: 700;
+  font-size: 0.8rem;
+}
+.whatif-delta.is-good { color: var(--safe); }
+.whatif-delta.is-bad { color: var(--danger); }
+.whatif-delta.is-neutral { color: var(--ink-secondary); }
+
+.whatif-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  flex-shrink: 0;
+}
+
+.whatif-sub-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem 0.75rem;
+  padding-block-start: 0.38rem;
+  border-block-start: 1px solid var(--brass-border);
+  font-size: 0.8rem;
+  color: var(--brass-ink);
+}
+
+.whatif-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.whatif-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.18rem;
+  min-block-size: 26px;
+  padding: 0.08rem 0.2rem 0.08rem 0.5rem;
+  border-radius: 4px;
+  border: 1px solid var(--brass-border);
+  background-color: var(--bg-surface);
+  color: var(--ink-primary);
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+.whatif-chip-remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 24px;
+  min-block-size: 24px;
+  border: none;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--ink-muted);
+  padding: 0;
+  line-height: 1;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+.whatif-chip-remove:hover:not(:disabled) { color: var(--danger); background-color: var(--danger-bg); }
+.whatif-chip-remove:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.whatif-crowded {
+  color: var(--ink-secondary);
+  font-size: 0.8rem;
+}
+
+.whatif-warn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  color: var(--danger);
+  font-weight: 600;
+  font-size: 0.8rem;
+}
+
+.whatif-loading {
+  color: var(--brass-ink);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+@media (max-width: 720px) {
+  .whatif-wrap { padding-inline: 0.85rem; }
+}

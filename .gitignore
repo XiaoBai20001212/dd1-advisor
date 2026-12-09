@@ -1,0 +1,29 @@
+# Rust
+/backend/target/
+backend/Cargo.lock
+
+# Python
+/calc/.venv/
+calc/**/__pycache__/
+calc/**/*.pyc
+calc/.pytest_cache/
+
+# Frontend
+/web/node_modules/
+/web/dist/
+web/.vite/
+
+# Local runtime cache & user data (never commit snapshots or local paths)
+/data/
+*.log
+.DS_Store
+Thumbs.db
+
+# Local private AI assistant workspace, memory & internal planning docs
+/.agents/
+/.impeccable/
+/memory/
+/docs/
+/AGENTS.md
+/PRODUCT.md
+/DESIGN.md

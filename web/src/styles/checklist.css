@@ -1,0 +1,324 @@
+/* Anchored 420px warm stone-clay left rail: live sync banner, gold waterfall & 4-phase checklist */
+.checklist-panel,
+.rail-panel {
+  position: sticky;
+  inset-block-start: calc(var(--top-bar-height, 62px) + 0.75rem);
+  max-block-size: calc(100dvb - var(--top-bar-height, 62px) - 1.5rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background-color: var(--bg-rail);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+}
+
+@media (max-width: 1120px) {
+  .checklist-panel,
+  .rail-panel {
+    position: static;
+    max-block-size: none;
+    overflow-y: visible;
+  }
+}
+
+.checklist-panel .panel-header {
+  background-color: var(--bg-rail);
+  padding: 0.75rem 1rem;
+}
+
+.checklist-panel .panel-body {
+  padding: 0.78rem 0.88rem 0.95rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* Live route/style sync banner in left rail */
+.rail-sync-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem 0.6rem;
+  padding: 0.55rem 0.78rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--primary-border);
+  background-color: var(--primary-bg);
+  color: var(--primary-ink);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.rail-sync-banner.is-unchanged {
+  border-color: var(--primary-border);
+  background-color: var(--primary-bg);
+  color: var(--primary-ink);
+}
+
+.rail-sync-banner.is-changed,
+.rail-sync-banner.is-preview {
+  border-style: dashed;
+  border-color: var(--brass);
+  background-color: var(--brass-bg);
+  color: var(--brass-ink);
+}
+
+.rail-sync-sub {
+  inline-size: 100%;
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: var(--ink-secondary);
+}
+
+.lock-notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem 0.55rem;
+  padding: 0.45rem 0.68rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--brass-border);
+  background-color: var(--brass-bg);
+  color: var(--brass-ink);
+  font-size: 0.77rem;
+  font-weight: 600;
+}
+.lock-notice-lead {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-inline-size: 0;
+  flex: 1 1 180px;
+}
+
+/* Gold waterfall bar & live budget card */
+.budget-box {
+  padding: 0.75rem 0.85rem;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.budget-box.is-deficit {
+  border-color: var(--border-danger);
+  background-color: var(--danger-bg);
+}
+
+.budget-stage-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem;
+}
+
+.budget-figures {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.45rem;
+}
+.budget-metric { display: flex; flex-direction: column; gap: 0.08rem; }
+.budget-metric-label { font-size: 0.75rem; color: var(--ink-muted); }
+.budget-metric-val { font-size: 0.94rem; font-weight: 700; color: var(--ink-primary); }
+.budget-metric-val.is-spend { color: var(--primary); }
+.budget-metric-val.is-remain { color: var(--safe); }
+.budget-metric-val.is-danger { color: var(--danger); }
+
+.gold-bar {
+  block-size: 7px;
+  border-radius: 4px;
+  background-color: var(--bg-inset);
+  overflow: hidden;
+  display: flex;
+}
+.gold-bar-spend { background-color: var(--primary-fill); transition: inline-size var(--t-fast); }
+.gold-bar-rem { background-color: var(--safe-bar); transition: inline-size var(--t-fast); }
+.gold-bar-deficit { background-color: var(--danger-bar); inline-size: 100%; }
+
+.budget-deficit-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4rem;
+  padding: 0.45rem 0.6rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-danger);
+  background-color: var(--bg-surface);
+  color: var(--danger);
+  font-size: 0.77rem;
+}
+
+.budget-breakdown-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.65rem;
+  padding-block-start: 0.4rem;
+  border-block-start: 1px solid var(--border-subtle);
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+}
+
+.budget-tier-sync {
+  padding-block-start: 0.38rem;
+  border-block-start: 1px dashed var(--border-subtle);
+  font-size: 0.75rem;
+  color: var(--ink-secondary);
+}
+
+.budget-net-hint { font-size: 0.75rem; font-weight: 600; color: var(--safe); }
+.budget-net-hint.is-danger { color: var(--danger); }
+
+.budget-deferred {
+  padding-block-start: 0.42rem;
+  border-block-start: 1px dashed var(--border-subtle);
+  font-size: 0.77rem;
+  color: var(--ink-secondary);
+}
+.budget-deferred summary { cursor: pointer; color: var(--primary); font-weight: 600; }
+.budget-deferred-list {
+  margin-block-start: 0.38rem;
+  padding-inline-start: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+}
+
+/* 4-phase auto-checking checklist */
+.checklist-stages { display: flex; flex-direction: column; gap: 0.78rem; }
+.checklist-stage { display: flex; flex-direction: column; gap: 0.38rem; }
+
+.checklist-stage-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+  padding-block-end: 0.2rem;
+}
+.checklist-stage-title {
+  font-size: 0.77rem;
+  font-weight: 700;
+  color: var(--ink-secondary);
+  letter-spacing: 0.02em;
+}
+
+.checklist-list {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.checklist-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 0.5rem 0.64rem;
+  border-radius: 7px;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface);
+  transition: background-color var(--t-fast), border-color var(--t-fast);
+}
+.checklist-item.is-done {
+  background-color: var(--bg-elevated);
+  border-color: var(--border-safe);
+}
+.checklist-item.is-banned {
+  border-style: dashed;
+  border-color: var(--brass-border);
+  background-color: var(--brass-bg);
+}
+
+.check-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 18px;
+  block-size: 18px;
+  margin-block-start: 2px;
+  border-radius: 4px;
+  border: 1.5px solid var(--border-strong);
+  background-color: var(--bg-surface);
+  color: var(--ink-muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.checklist-item.is-done .check-mark {
+  border-color: var(--safe);
+  background-color: var(--safe);
+  color: var(--ink-on-safe);
+}
+
+.check-content { min-inline-size: 0; flex: 1; display: flex; flex-direction: column; gap: 0.2rem; }
+.check-top-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.24rem 0.45rem;
+}
+.check-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.28rem; }
+.check-title {
+  flex: 1 0 auto;
+  max-inline-size: 100%;
+  font-size: 0.84rem;
+  line-height: 1.42;
+  font-weight: 600;
+  color: var(--ink-primary);
+  text-wrap: pretty;
+}
+.check-nowrap { white-space: nowrap; }
+.checklist-item.is-done .check-title {
+  color: var(--ink-muted);
+  text-decoration: line-through;
+  text-decoration-thickness: 1.5px;
+}
+.checklist-item.is-banned .check-title {
+  color: var(--ink-secondary);
+  text-decoration: line-through;
+}
+.check-cost { font-size: 0.76rem; font-weight: 600; color: var(--ink-secondary); white-space: nowrap; }
+.check-reason { font-size: 0.77rem; color: var(--ink-secondary); }
+.checklist-item.is-done .check-reason { color: var(--ink-muted); }
+
+.check-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-inline-start: auto;
+  flex-shrink: 0;
+}
+.check-ban-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 24px;
+  min-inline-size: 24px;
+  padding: 0.14rem 0.46rem;
+  border-radius: 4px;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-elevated);
+  color: var(--ink-secondary);
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.check-ban-btn:hover:not(:disabled) { border-color: var(--brass); color: var(--brass-ink); background-color: var(--brass-bg); }
+.check-ban-btn:disabled { opacity: 0.48; cursor: not-allowed; }
+.check-ban-btn[aria-pressed="true"] {
+  border-color: var(--brass);
+  background-color: var(--brass-fill);
+  color: var(--ink-on-brass);
+}
+
+.check-empty-note {
+  padding: 0.75rem 0.85rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-safe);
+  background-color: var(--safe-bg);
+  color: var(--safe);
+  font-size: 0.82rem;
+  font-weight: 600;
+}

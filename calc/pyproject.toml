@@ -1,0 +1,22 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "dd1-calc"
+version = "0.1.0"
+description = "Darkest Dungeon 1 deterministic CPU combat math and OR-Tools decision engine"
+requires-python = ">=3.12"
+dependencies = [
+    "numpy>=1.26",
+    "ortools>=9.10",
+    "pydantic>=2.0",
+    "pytest>=8.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/dd1_calc"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

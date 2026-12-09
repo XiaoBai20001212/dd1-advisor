@@ -1,0 +1,39 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/dd1-model",
+    "crates/dd1-dson",
+    "crates/dd1-gamedata",
+    "crates/dd1-server",
+    "crates/dd1-cli",
+]
+
+[workspace.package]
+edition = "2021"
+license = "MIT"
+rust-version = "1.89"
+
+[workspace.dependencies]
+anyhow = "1"
+axum = "0.8"
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+clap = { version = "4", features = ["derive", "env"] }
+notify = "8"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync", "time", "signal"] }
+tower-http = { version = "0.6", features = ["fs", "cors", "trace"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+dd1-model = { path = "crates/dd1-model" }
+dd1-dson = { path = "crates/dd1-dson" }
+dd1-gamedata = { path = "crates/dd1-gamedata" }
+dd1-server = { path = "crates/dd1-server" }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+unwrap_used = "deny"
+expect_used = "warn"

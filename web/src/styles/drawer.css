@@ -1,0 +1,133 @@
+/* Native <dialog> slide-over inspect drawer */
+.inspect-drawer {
+  padding: 0;
+  border: none;
+  border-inline-start: 1px solid var(--border-strong);
+  background-color: var(--bg-surface);
+  color: var(--ink-primary);
+  inline-size: min(560px, 100dvw);
+  max-inline-size: 100dvw;
+  block-size: 100dvb;
+  max-block-size: 100dvb;
+  margin-block: 0;
+  margin-inline-start: auto;
+  margin-inline-end: 0;
+  box-shadow: var(--shadow-float);
+}
+.inspect-drawer[open] { display: flex; flex-direction: column; }
+.inspect-drawer:modal { overscroll-behavior: contain; }
+.inspect-drawer::backdrop {
+  background-color: var(--backdrop-scrim);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.drawer-shell { display: flex; flex-direction: column; block-size: 100%; min-block-size: 0; }
+.drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.7rem;
+  padding: 0.82rem 1.05rem;
+  border-block-end: 1px solid var(--border-subtle);
+  background-color: var(--bg-topbar);
+  flex-shrink: 0;
+}
+.drawer-title { display: inline-flex; align-items: center; gap: 0.42rem; font-size: 0.98rem; font-weight: 700; }
+.drawer-body { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 0.95rem 1.05rem 1.45rem; }
+.drawer-stack,
+.drawer-skeleton { display: flex; flex-direction: column; gap: 0.8rem; }
+
+.drawer-card {
+  padding: 0.82rem 0.92rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-elevated);
+  display: flex;
+  flex-direction: column;
+  gap: 0.52rem;
+}
+.drawer-hero-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 0.45rem; }
+.drawer-hero-name { font-size: 1.1rem; font-weight: 700; color: var(--ink-primary); }
+
+.drawer-vitals { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.55rem; }
+.drawer-vital-box {
+  padding: 0.52rem 0.65rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface);
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+}
+
+.drawer-section-title { font-size: 0.88rem; font-weight: 700; color: var(--primary); }
+
+.drawer-skill-grid {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 0.42rem;
+}
+.drawer-skill-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.42rem;
+  padding: 0.4rem 0.56rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface);
+  font-size: 0.81rem;
+}
+.drawer-skill-item.is-selected { border-color: var(--border-safe); background-color: var(--safe-bg); }
+.drawer-skill-name { font-weight: 600; color: var(--ink-primary); }
+
+.drawer-subblock { display: flex; flex-direction: column; gap: 0.28rem; }
+.drawer-quirk-list { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 0.5rem; }
+.drawer-quirk-row {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.24rem;
+  padding-block-end: 0.48rem;
+  border-block-end: 1px solid var(--border-subtle);
+}
+.drawer-quirk-row:last-child { padding-block-end: 0; border-block-end: none; }
+
+.drawer-filter-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; }
+.drawer-search-box {
+  flex: 1 1 200px;
+  display: flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.28rem 0.58rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-surface);
+  color: var(--ink-secondary);
+}
+.drawer-search-box:focus-within { border-color: var(--primary); }
+.drawer-search-box input {
+  inline-size: 100%;
+  border: none;
+  background: transparent;
+  color: var(--ink-primary);
+  font-size: 0.83rem;
+  outline: none;
+}
+.drawer-search-box input::placeholder { color: var(--ink-muted); }
+
+.drawer-curio-list { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 0.6rem; }
+.drawer-curio-card {
+  padding: 0.72rem 0.84rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-elevated);
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+.drawer-curio-items,
+.drawer-curio-warns { display: flex; flex-direction: column; gap: 0.3rem; }

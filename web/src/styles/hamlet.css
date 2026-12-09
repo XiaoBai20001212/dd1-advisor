@@ -1,0 +1,202 @@
+/* Tab 2: Hamlet Roster, Stage Coach, Buildings & Nomad Wagon */
+.table-wrapper {
+  overflow: auto;
+  max-inline-size: 100%;
+  max-block-size: min(620px, 72dvb);
+  container-type: inline-size;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface);
+  overscroll-behavior: contain;
+}
+
+.roster-table {
+  inline-size: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.84rem;
+}
+.roster-table caption {
+  padding: 0.55rem 0.8rem;
+  text-align: start;
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  border-block-end: 1px solid var(--border-subtle);
+  background-color: var(--bg-elevated);
+}
+.roster-table thead { position: sticky; inset-block-start: 0; z-index: 2; }
+.roster-table thead th {
+  padding: 0.56rem 0.7rem;
+  background-color: var(--bg-topbar);
+  border-block-end: 1px solid var(--border-strong);
+  color: var(--ink-secondary);
+  font-size: 0.77rem;
+  font-weight: 700;
+  text-align: start;
+  white-space: nowrap;
+}
+.roster-table tbody th,
+.roster-table tbody td {
+  padding: 0.6rem 0.7rem;
+  border-block-end: 1px solid var(--border-subtle);
+  vertical-align: top;
+}
+.roster-table tbody tr:hover { background-color: var(--bg-hover); }
+.roster-table tbody th {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 1;
+  background-color: var(--bg-surface);
+  text-align: start;
+  font-weight: 600;
+  min-inline-size: 145px;
+}
+.roster-table tbody tr:hover th { background-color: var(--bg-hover); }
+.roster-table tbody tr.is-non-living,
+.roster-table tbody tr.is-non-living th {
+  background-color: var(--bg-inset);
+  color: var(--ink-secondary);
+}
+.roster-table tbody tr.is-non-living .hero-name-btn {
+  color: var(--ink-secondary);
+}
+
+.hero-name-row { display: inline-flex; align-items: center; gap: 0.38rem; }
+.hero-name-btn {
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--ink-primary);
+  font-weight: 700;
+  text-align: start;
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+  text-underline-offset: 3px;
+  transition: color var(--t-fast), text-decoration-color var(--t-fast);
+}
+.hero-name-btn:hover:not(:disabled) { color: var(--primary); text-decoration-color: var(--primary); }
+.hero-name-btn:disabled { text-decoration: none; cursor: default; }
+.hero-inspect-hint { font-size: 0.75rem; color: var(--ink-muted); }
+
+.hero-cell-sub {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.28rem;
+  margin-block-start: 0.2rem;
+  font-size: 0.75rem;
+  color: var(--ink-secondary);
+}
+
+.stress-cell { min-inline-size: 130px; display: flex; flex-direction: column; gap: 0.22rem; }
+.stress-head-line { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.28rem; }
+.stress-scale-hint { display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--ink-muted); }
+.stress-value { font-weight: 700; font-size: 0.84rem; }
+.stress-value.is-danger { color: var(--danger); }
+.stress-value.is-warn { color: var(--warn); }
+.stress-value.is-safe { color: var(--safe); }
+
+.quirk-wrap { display: flex; flex-wrap: wrap; gap: 0.28rem; max-inline-size: 320px; }
+.advice-cell { max-inline-size: 290px; display: flex; flex-direction: column; gap: 0.25rem; }
+.advice-reason { font-size: 0.77rem; color: var(--ink-secondary); }
+.advice-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; margin-block-start: 0.15rem; }
+
+.keep-hero-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.24rem;
+  min-block-size: 24px;
+  min-inline-size: 24px;
+  padding: 0.14rem 0.5rem;
+  border-radius: 4px;
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-surface);
+  color: var(--ink-primary);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.keep-hero-btn:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+.keep-hero-btn:disabled { opacity: 0.48; cursor: not-allowed; }
+.keep-hero-btn[aria-pressed="true"] {
+  border-color: var(--primary-fill);
+  background-color: var(--primary-fill);
+  color: var(--ink-on-primary);
+}
+
+@container (width < 720px) {
+  .roster-table, .roster-table caption, .roster-table thead,
+  .roster-table tbody, .roster-table tr, .roster-table th, .roster-table td {
+    display: block;
+    inline-size: 100%;
+  }
+  .roster-table thead { display: none; }
+  .roster-table tbody tr {
+    inline-size: auto;
+    margin: 0.6rem;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    background-color: var(--bg-surface);
+  }
+  .roster-table tbody th { position: static; border-block-end: 1px solid var(--border-subtle); background-color: var(--bg-elevated); }
+  .roster-table tbody td { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.35rem 0.7rem; }
+  .roster-table tbody td::before { content: attr(data-label); font-size: 0.75rem; font-weight: 600; color: var(--ink-muted); }
+}
+
+@media (max-width: 720px) {
+  .table-wrapper { max-block-size: none; }
+}
+
+/* Stage Coach recruits, Buildings & Nomad Wagon */
+.recruit-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 0.75rem; }
+.recruit-card {
+  padding: 0.82rem 0.92rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-elevated);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.recruit-card.is-recruited { border-color: var(--border-safe); background-color: var(--safe-bg); }
+.recruit-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.45rem; }
+.recruit-score { font-size: 1.12rem; font-weight: 700; color: var(--primary); }
+.recruit-reasons {
+  list-style: disc;
+  padding-inline-start: 1.05rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+  font-size: 0.79rem;
+  color: var(--ink-secondary);
+}
+
+.hamlet-two-col { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; }
+@media (max-width: 960px) {
+  .hamlet-two-col { grid-template-columns: 1fr; }
+}
+
+.building-list,
+.nomad-list { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 0.48rem; }
+.building-row,
+.nomad-row {
+  padding: 0.62rem 0.78rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-elevated);
+  display: flex;
+  flex-direction: column;
+  gap: 0.34rem;
+}
+.building-row.is-locked {
+  background-color: var(--bg-inset);
+  color: var(--ink-secondary);
+}
+.building-row.is-locked strong {
+  color: var(--ink-secondary);
+}
+.building-row-top,
+.nomad-row-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.42rem; }
+.building-meta { display: flex; flex-wrap: wrap; gap: 0.32rem; font-size: 0.77rem; color: var(--ink-secondary); }
+.nomad-actions { display: inline-flex; align-items: center; gap: 0.32rem; }
+.trinket-shelf { display: flex; flex-wrap: wrap; gap: 0.38rem; }
